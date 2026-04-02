@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>Portfolio | Edge Event Solutions Indore</title>
+    <meta name="description" content="Explore our professional portfolio of corporate events, conferences, and luxury celebrations managed by Edge Event Solutions in Indore.">
+    
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+    
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#1a227f",
+                        "accent-magenta": "#d81b60",
+                        "background-light": "#f6f6f8",
+                        "background-dark": "#121320",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"],
+                        "heading": ["Montserrat", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "2xl": "1rem", "3xl": "1.5rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+    <style>
+        .font-heading { font-family: 'Montserrat', sans-serif; }
+        .font-display { font-family: 'Inter', sans-serif; }
+        
+        body, h1, h2, h3, h4, h5, h6, p, a, button, nav, footer {
+            font-family: 'Inter', sans-serif;
+        }
+
+        .masonry-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            grid-auto-rows: 250px;
+            gap: 1.5rem;
+        }
+        .masonry-item-large { grid-row: span 2; }
+        .masonry-item-wide { grid-column: span 1; }
+        
+        @media (min-width: 768px) {
+            .masonry-grid { grid-template-columns: repeat(auto-fill, minmax(350px, 1fr)); }
+            .masonry-item-wide { grid-column: span 2; }
+        }
+
+        .animate-on-scroll {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .animate-on-scroll.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 font-display overflow-x-hidden selection:bg-accent-magenta selection:text-white">
+
+<header class="sticky top-0 z-50 w-full bg-white/80 dark:bg-background-dark/80 backdrop-blur-lg border-b border-slate-200 dark:border-slate-800 transition-all duration-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex items-center justify-between h-20">
+            <a href="index.html" class="flex items-center gap-2 group">
+                <div class="text-primary dark:text-accent-magenta group-hover:rotate-12 transition-transform duration-300">
+                    <span class="material-symbols-outlined text-4xl">hub</span>
+                </div>
+                <h2 class="font-heading text-2xl font-black tracking-tight text-primary dark:text-white uppercase">Edge Event</h2>
+            </a>
+            
+            <nav class="hidden md:flex items-center gap-8">
+                <a class="text-sm font-semibold hover:text-primary dark:hover:text-accent-magenta transition-colors" href="index.html">Home</a>
+                <a class="text-sm font-semibold hover:text-primary dark:hover:text-accent-magenta transition-colors" href="services.html">Services</a>
+                <a class="text-sm font-bold text-primary dark:text-accent-magenta" href="portfolio.html">Portfolio</a>
+                <a class="text-sm font-semibold hover:text-primary dark:hover:text-accent-magenta transition-colors" href="contact.html">Contact</a>
+            </nav>
+            
+            <div class="flex items-center gap-4">
+                <a href="contact.html" class="hidden md:flex items-center gap-2 bg-primary text-white px-6 py-2.5 rounded-full text-sm font-bold hover:bg-accent-magenta hover:shadow-lg hover:shadow-accent-magenta/30 transition-all duration-300">
+                    Book Now <span class="material-symbols-outlined text-sm">arrow_forward</span>
+                </a>
+                <button id="mob-toggle" class="p-2 rounded-lg bg-slate-100 dark:bg-slate-800 md:hidden hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+                </button>
+            </div>
+        </div>
+    </div>
+</header>
+
+<div id="mob-menu" class="fixed inset-0 bg-black/60 z-[90] hidden backdrop-blur-sm transition-opacity"></div>
+<div id="mob-sidebar" class="fixed top-0 right-0 h-full w-[80%] max-w-sm bg-white dark:bg-background-dark z-[100] flex flex-col pt-24 px-8 transition-transform duration-300 transform translate-x-full border-l border-slate-200 dark:border-slate-800 shadow-2xl">
+    <button id="mob-close" class="absolute top-6 right-6 text-slate-900 dark:text-white p-2 hover:text-accent-magenta transition-colors bg-slate-100 dark:bg-slate-800 rounded-full">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+    </button>
+    <nav class="flex flex-col gap-6 w-full">
+        <a href="index.html" class="text-xl font-bold text-slate-900 dark:text-white hover:text-primary transition-colors border-b border-slate-100 dark:border-slate-800 pb-4">Home</a>
+        <a href="services.html" class="text-xl font-bold text-slate-900 dark:text-white hover:text-primary transition-colors border-b border-slate-100 dark:border-slate-800 pb-4">Services</a>
+        <a href="portfolio.html" class="text-2xl font-black text-primary dark:text-accent-magenta transition-colors border-b border-slate-100 dark:border-slate-800 pb-4">Portfolio</a>
+        <a href="contact.html" class="text-xl font-bold text-slate-900 dark:text-white hover:text-primary transition-colors border-b border-slate-100 dark:border-slate-800 pb-4">Contact</a>
+        <a href="contact.html" class="mt-4 bg-primary text-white text-center py-4 rounded-xl font-bold hover:bg-accent-magenta transition-colors">Book Your Event</a>
+    </nav>
+</div>
+
+<section class="pt-20 pb-12 text-center px-4 relative overflow-hidden">
+    <div class="absolute top-0 right-0 -translate-y-1/2 translate-x-1/2 w-[600px] h-[600px] bg-primary/5 rounded-full blur-3xl -z-10"></div>
+    <div class="max-w-4xl mx-auto relative z-10 animate-on-scroll">
+        <span class="text-accent-magenta font-bold tracking-widest uppercase text-sm mb-4 block flex items-center justify-center gap-2">
+            <span class="material-symbols-outlined text-base">photo_library</span> Showcase
+        </span>
+        <h1 class="font-heading text-5xl md:text-7xl font-black text-slate-900 dark:text-white mb-6 leading-tight">
+            The <span class="text-transparent bg-clip-text bg-gradient-to-r from-primary to-accent-magenta">Next Level</span> Portfolio
+        </h1>
+        <p class="text-lg text-slate-600 dark:text-slate-400 max-w-2xl mx-auto leading-relaxed">
+            Experience the finest event management and decoration gallery. From high-level corporate galas to intimate personal milestones, we redefine professional excellence.
+        </p>
+    </div>
+</section>
+
+<section class="max-w-7xl mx-auto px-4 pb-24 pt-8">
+    <div class="masonry-grid">
+        <div class="masonry-item-large relative group overflow-hidden rounded-3xl bg-slate-200 shadow-md hover:shadow-2xl transition-all duration-500 animate-on-scroll">
+            <img class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" alt="Corporate Event Setup" loading="lazy" src="https://cdn.jsdelivr.net/gh/Dynamo-Studio/Edge-Event-Solutions-Images@main/v1.webp" width="800" height="1000"/>
+            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-90"></div>
+            <div class="absolute bottom-0 left-0 p-8 text-white w-full">
+                <span class="bg-accent-magenta text-[10px] px-3 py-1 rounded-full uppercase font-bold tracking-widest mb-3 inline-block">Corporate</span>
+                <h3 class="text-2xl font-bold mb-3 font-heading leading-tight">Grand Corporate Gala</h3>
+                <div class="flex flex-wrap gap-4 text-sm font-medium opacity-90">
+                    <span class="flex items-center gap-1"><span class="material-symbols-outlined text-sm">verified</span> Professional Execution</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="relative group overflow-hidden rounded-3xl bg-slate-200 shadow-md hover:shadow-2xl transition-all duration-500 animate-on-scroll">
+            <img class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" alt="Conference Management" loading="lazy" src="https://cdn.jsdelivr.net/gh/Dynamo-Studio/Edge-Event-Solutions-Images@main/v2.webp" width="500" height="500"/>
+            <div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent opacity-80 group-hover:opacity-100 transition-opacity duration-300"></div>
+            <div class="absolute bottom-0 left-0 p-6 text-white transform translate-y-4 group-hover:translate-y-0 transition-transform duration-300">
+                <span class="bg-primary text-[10px] px-3 py-1 rounded-full uppercase font-bold tracking-widest mb-2 inline-block">Conference</span>
+                <h3 class="text-xl font-bold font-heading">Tech Summit Setup</h3>
+            </div>
+        </div>
+
+        <div class="relative group overflow-hidden rounded-3xl bg-slate-200 shadow-md hover:shadow-2xl transition-all duration-500 animate-on-scroll">
+            <img class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" alt="Stage Decor" loading="lazy" src="https://cdn.jsdelivr.net/gh/Dynamo-Studio/Edge-Event-Solutions-Images@main/v3.webp" width="500" height="500"/>
+            <div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent opacity-80 group-hover:opacity-100 transition-opacity duration-300"></div>
+            <div class="absolute bottom-0 left-0 p-6 text-white transform translate-y-4 group-hover:translate-y-0 transition-transform duration-300">
+                <span class="bg-accent-magenta text-[10px] px-3 py-1 rounded-full uppercase font-bold tracking-widest mb-2 inline-block">Decoration</span>
+                <h3 class="text-xl font-bold font-heading">Next-Level Stage Design</h3>
+            </div>
+        </div>
+
+        <div class="masonry-item-wide relative group overflow-hidden rounded-3xl bg-slate-200 shadow-md hover:shadow-2xl transition-all duration-500 animate-on-scroll">
+            <img class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" alt="Product Launch" loading="lazy" src="https://cdn.jsdelivr.net/gh/Dynamo-Studio/Edge-Event-Solutions-Images@main/v4.webp" width="1000" height="500"/>
+            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/10 to-transparent opacity-80"></div>
+            <div class="absolute bottom-0 left-0 p-8 text-white">
+                <span class="bg-primary text-[10px] px-3 py-1 rounded-full uppercase font-bold tracking-widest mb-3 inline-block">Branding</span>
+                <h3 class="text-2xl font-bold mb-2 font-heading">Product Launch Event</h3>
+                <p class="text-sm opacity-90 max-w-md">Seamless brand integration and atmosphere management.</p>
+            </div>
+        </div>
+
+        <div class="masonry-item-large relative group overflow-hidden rounded-3xl bg-slate-200 shadow-md hover:shadow-2xl transition-all duration-500 animate-on-scroll">
+            <img class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" alt="Wedding Management" loading="lazy" src="https://cdn.jsdelivr.net/gh/Dynamo-Studio/Edge-Event-Solutions-Images@main/v5.webp" width="800" height="1000"/>
+            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-90"></div>
+            <div class="absolute bottom-0 left-0 p-8 text-white w-full">
+                <span class="bg-accent-magenta text-[10px] px-3 py-1 rounded-full uppercase font-bold tracking-widest mb-3 inline-block">Wedding</span>
+                <h3 class="text-2xl font-bold mb-3 font-heading leading-tight">Luxury Wedding Decor</h3>
+                <div class="flex flex-wrap gap-4 text-sm font-medium opacity-90">
+                    <span class="flex items-center gap-1"><span class="material-symbols-outlined text-sm">palette</span> Custom Themes</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="relative group overflow-hidden rounded-3xl bg-slate-200 shadow-md hover:shadow-2xl transition-all duration-500 animate-on-scroll">
+            <img class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" alt="Anniversary Event" loading="lazy" src="https://cdn.jsdelivr.net/gh/Dynamo-Studio/Edge-Event-Solutions-Images@main/v6.webp" width="500" height="500"/>
+            <div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent opacity-80 group-hover:opacity-100 transition-opacity duration-300"></div>
+            <div class="absolute bottom-0 left-0 p-6 text-white transform translate-y-4 group-hover:translate-y-0 transition-transform duration-300">
+                <span class="bg-primary text-[10px] px-3 py-1 rounded-full uppercase font-bold tracking-widest mb-2 inline-block">Celebration</span>
+                <h3 class="text-xl font-bold font-heading">Silver Jubilee Event</h3>
+            </div>
+        </div>
+
+        <div class="relative group overflow-hidden rounded-3xl bg-slate-200 shadow-md hover:shadow-2xl transition-all duration-500 animate-on-scroll">
+            <img class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" alt="Social Event" loading="lazy" src="https://cdn.jsdelivr.net/gh/Dynamo-Studio/Edge-Event-Solutions-Images@main/v7.webp" width="500" height="500"/>
+            <div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent opacity-80 group-hover:opacity-100 transition-opacity duration-300"></div>
+            <div class="absolute bottom-0 left-0 p-6 text-white transform translate-y-4 group-hover:translate-y-0 transition-transform duration-300">
+                <span class="bg-accent-magenta text-[10px] px-3 py-1 rounded-full uppercase font-bold tracking-widest mb-2 inline-block">Party</span>
+                <h3 class="text-xl font-bold font-heading">Themed Social Bash</h3>
+            </div>
+        </div>
+
+        <div class="masonry-item-wide relative group overflow-hidden rounded-3xl bg-slate-200 shadow-md hover:shadow-2xl transition-all duration-500 animate-on-scroll">
+            <img class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" alt="Lighting Decor" loading="lazy" src="https://cdn.jsdelivr.net/gh/Dynamo-Studio/Edge-Event-Solutions-Images@main/v8.webp" width="1000" height="500"/>
+            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/10 to-transparent opacity-80"></div>
+            <div class="absolute bottom-0 left-0 p-8 text-white">
+                <span class="bg-primary text-[10px] px-3 py-1 rounded-full uppercase font-bold tracking-widest mb-3 inline-block">Lighting</span>
+                <h3 class="text-2xl font-bold mb-2 font-heading">Atmospheric Venue Lighting</h3>
+                <p class="text-sm opacity-90 max-w-md">Transforming spaces with intelligent lighting solutions.</p>
+            </div>
+        </div>
+
+        <div class="relative group overflow-hidden rounded-3xl bg-slate-200 shadow-md hover:shadow-2xl transition-all duration-500 animate-on-scroll">
+            <img class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" alt="Catering Arrangement" loading="lazy" src="https://cdn.jsdelivr.net/gh/Dynamo-Studio/Edge-Event-Solutions-Images@main/v9.webp" width="500" height="500"/>
+            <div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent opacity-80 group-hover:opacity-100 transition-opacity duration-300"></div>
+            <div class="absolute bottom-0 left-0 p-6 text-white transform translate-y-4 group-hover:translate-y-0 transition-transform duration-300">
+                <span class="bg-accent-magenta text-[10px] px-3 py-1 rounded-full uppercase font-bold tracking-widest mb-2 inline-block">Catering</span>
+                <h3 class="text-xl font-bold font-heading">Premium Dining Setup</h3>
+            </div>
+        </div>
+
+        <div class="masonry-item-large relative group overflow-hidden rounded-3xl bg-slate-200 shadow-md hover:shadow-2xl transition-all duration-500 animate-on-scroll">
+            <img class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" alt="Outdoor Event" loading="lazy" src="https://cdn.jsdelivr.net/gh/Dynamo-Studio/Edge-Event-Solutions-Images@main/v10.webp" width="800" height="1000"/>
+            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-90"></div>
+            <div class="absolute bottom-0 left-0 p-8 text-white w-full">
+                <span class="bg-primary text-[10px] px-3 py-1 rounded-full uppercase font-bold tracking-widest mb-3 inline-block">Outdoor</span>
+                <h3 class="text-2xl font-bold mb-3 font-heading leading-tight">Al Fresco Event Management</h3>
+                <div class="flex flex-wrap gap-4 text-sm font-medium opacity-90">
+                    <span class="flex items-center gap-1"><span class="material-symbols-outlined text-sm">deck</span> Open-Air Specialists</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="relative group overflow-hidden rounded-3xl bg-slate-200 shadow-md hover:shadow-2xl transition-all duration-500 animate-on-scroll">
+            <img class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" alt="Event Details" loading="lazy" src="https://cdn.jsdelivr.net/gh/Dynamo-Studio/Edge-Event-Solutions-Images@main/v11.webp" width="500" height="500"/>
+            <div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent opacity-80 transition-opacity duration-300"></div>
+            <div class="absolute bottom-0 left-0 p-6 text-white">
+                <h3 class="text-xl font-bold font-heading">Creative Styling</h3>
+            </div>
+        </div>
+        <div class="relative group overflow-hidden rounded-3xl bg-slate-200 shadow-md hover:shadow-2xl transition-all duration-500 animate-on-scroll">
+            <img class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" alt="Seminar Event" loading="lazy" src="https://cdn.jsdelivr.net/gh/Dynamo-Studio/Edge-Event-Solutions-Images@main/v12.webp" width="500" height="500"/>
+            <div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent opacity-80 transition-opacity duration-300"></div>
+            <div class="absolute bottom-0 left-0 p-6 text-white">
+                <h3 class="text-xl font-bold font-heading">Seminar Management</h3>
+            </div>
+        </div>
+        <div class="masonry-item-wide relative group overflow-hidden rounded-3xl bg-slate-200 shadow-md hover:shadow-2xl transition-all duration-500 animate-on-scroll">
+            <img class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" alt="VIP Event" loading="lazy" src="https://cdn.jsdelivr.net/gh/Dynamo-Studio/Edge-Event-Solutions-Images@main/v13.webp" width="1000" height="500"/>
+            <div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent opacity-80 transition-opacity duration-300"></div>
+            <div class="absolute bottom-0 left-0 p-8 text-white">
+                <h3 class="text-2xl font-bold font-heading">VIP Lounge Arrangement</h3>
+            </div>
+        </div>
+        <div class="relative group overflow-hidden rounded-3xl bg-slate-200 shadow-md hover:shadow-2xl transition-all duration-500 animate-on-scroll">
+            <img class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" alt="Exhibition" loading="lazy" src="https://cdn.jsdelivr.net/gh/Dynamo-Studio/Edge-Event-Solutions-Images@main/v14.webp" width="500" height="500"/>
+            <div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent opacity-80 transition-opacity duration-300"></div>
+            <div class="absolute bottom-0 left-0 p-6 text-white">
+                <h3 class="text-xl font-bold font-heading">Exhibition Pavilion</h3>
+            </div>
+        </div>
+        <div class="relative group overflow-hidden rounded-3xl bg-slate-200 shadow-md hover:shadow-2xl transition-all duration-500 animate-on-scroll">
+            <img class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" alt="Event Reception" loading="lazy" src="https://cdn.jsdelivr.net/gh/Dynamo-Studio/Edge-Event-Solutions-Images@main/v15.webp" width="500" height="500"/>
+            <div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent opacity-80 transition-opacity duration-300"></div>
+            <div class="absolute bottom-0 left-0 p-6 text-white">
+                <h3 class="text-xl font-bold font-heading">Guest Management</h3>
+            </div>
+        </div>
+        <div class="relative group overflow-hidden rounded-3xl bg-slate-200 shadow-md hover:shadow-2xl transition-all duration-500 animate-on-scroll">
+            <img class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" alt="Stage Detail" loading="lazy" src="https://cdn.jsdelivr.net/gh/Dynamo-Studio/Edge-Event-Solutions-Images@main/v16.webp" width="500" height="500"/>
+            <div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent opacity-80 transition-opacity duration-300"></div>
+            <div class="absolute bottom-0 left-0 p-6 text-white">
+                <h3 class="text-xl font-bold font-heading">Technical Stage Directing</h3>
+            </div>
+        </div>
+        <div class="relative group overflow-hidden rounded-3xl bg-slate-200 shadow-md hover:shadow-2xl transition-all duration-500 animate-on-scroll">
+            <img class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" alt="Floral Arrangement" loading="lazy" src="https://cdn.jsdelivr.net/gh/Dynamo-Studio/Edge-Event-Solutions-Images@main/v17.webp" width="500" height="500"/>
+            <div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent opacity-80 transition-opacity duration-300"></div>
+            <div class="absolute bottom-0 left-0 p-6 text-white">
+                <h3 class="text-xl font-bold font-heading">Artistic Floral Setup</h3>
+            </div>
+        </div>
+        <div class="relative group overflow-hidden rounded-3xl bg-slate-200 shadow-md hover:shadow-2xl transition-all duration-500 animate-on-scroll">
+            <img class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" alt="Final Setup" loading="lazy" src="https://cdn.jsdelivr.net/gh/Dynamo-Studio/Edge-Event-Solutions-Images@main/v18.webp" width="500" height="500"/>
+            <div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent opacity-80 transition-opacity duration-300"></div>
+            <div class="absolute bottom-0 left-0 p-6 text-white">
+                <h3 class="text-xl font-bold font-heading">Venue Handover</h3>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="bg-primary text-white py-20 relative overflow-hidden">
+    <div class="absolute inset-0 opacity-20 pointer-events-none">
+        <div class="absolute -top-24 -right-24 w-96 h-96 bg-accent-magenta rounded-full blur-[100px] mix-blend-screen"></div>
+        <div class="absolute -bottom-24 -left-24 w-80 h-80 bg-blue-400 rounded-full blur-[100px] mix-blend-screen"></div>
+    </div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-8 divide-x-0 lg:divide-x divide-white/20 text-center animate-on-scroll">
+            <div class="flex flex-col items-center justify-center p-4">
+                <span class="text-5xl md:text-6xl font-black mb-2 font-heading">32<span class="text-accent-magenta">+</span></span>
+                <p class="text-white/70 font-bold uppercase tracking-widest text-xs mt-2">Verified Reviews</p>
+            </div>
+            <div class="flex flex-col items-center justify-center p-4">
+                <span class="text-5xl md:text-6xl font-black mb-2 font-heading">5.0<span class="text-accent-magenta">★</span></span>
+                <p class="text-white/70 font-bold uppercase tracking-widest text-xs mt-2">Google Rating</p>
+            </div>
+            <div class="flex flex-col items-center justify-center p-4">
+                <span class="text-5xl md:text-6xl font-black mb-2 font-heading">24/7</span>
+                <p class="text-white/70 font-bold uppercase tracking-widest text-xs mt-2">Team Support</p>
+            </div>
+            <div class="flex flex-col items-center justify-center p-4">
+                <span class="text-5xl md:text-6xl font-black mb-2 font-heading">100<span class="text-accent-magenta">%</span></span>
+                <p class="text-white/70 font-bold uppercase tracking-widest text-xs mt-2">Professionalism</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="py-24 bg-white dark:bg-background-dark">
+    <div class="max-w-4xl mx-auto px-4 text-center animate-on-scroll">
+        <span class="material-symbols-outlined text-primary/20 dark:text-white/10 text-8xl mb-4">format_quote</span>
+        <blockquote class="text-2xl md:text-4xl font-light italic text-slate-800 dark:text-slate-200 leading-relaxed mb-10 font-heading">
+            "Undoubtedly one of the top event companies in India. The team is super professional and the designs are <span class="text-accent-magenta font-semibold text-transparent bg-clip-text bg-gradient-to-r from-primary to-accent-magenta">next level</span>. Highly recommended for any event planning."
+        </blockquote>
+        <div class="flex items-center justify-center space-x-4">
+            <div class="size-16 rounded-full bg-gradient-to-br from-primary to-accent-magenta text-white flex items-center justify-center font-bold text-2xl shadow-lg">
+                AS
+            </div>
+            <div class="text-left">
+                <p class="font-bold text-lg text-slate-900 dark:text-white">Abhinav Saxena</p>
+                <p class="text-slate-500 font-medium text-sm">Professional Client</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="py-24 bg-background-light dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800">
+    <div class="max-w-4xl mx-auto px-4 text-center animate-on-scroll">
+        <h2 class="text-4xl md:text-5xl font-black mb-6 font-heading text-slate-900 dark:text-white">Your vision deserves professional execution.</h2>
+        <p class="text-lg text-slate-600 dark:text-slate-400 mb-10 max-w-2xl mx-auto">From Indore to across India, we bring next-level designs to life. Let's start planning your professional or personal event today.</p>
+        <div class="flex flex-col sm:flex-row justify-center gap-4">
+            <a href="contact.html" class="bg-primary text-white px-10 py-4 rounded-xl font-bold flex items-center justify-center hover:bg-accent-magenta transition-all shadow-xl hover:-translate-y-1 inline-flex gap-2">
+                <span class="material-symbols-outlined">calendar_month</span> Request a Quote
+            </a>
+            <a href="services.html" class="bg-white dark:bg-slate-800 text-primary dark:text-white border-2 border-slate-200 dark:border-slate-700 px-10 py-4 rounded-xl font-bold flex items-center justify-center hover:border-primary dark:hover:border-accent-magenta hover:text-primary transition-all inline-flex gap-2">
+                <span class="material-symbols-outlined">design_services</span> Our Expertise
+            </a>
+        </div>
+    </div>
+</section>
+
+<footer class="bg-background-dark text-slate-300 py-16 border-t border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-12">
+            <div class="space-y-6">
+                <a href="index.html" class="flex items-center gap-2">
+                    <span class="material-symbols-outlined text-4xl text-accent-magenta">hub</span>
+                    <h2 class="font-heading text-2xl font-black text-white uppercase tracking-tight">Edge Event</h2>
+                </a>
+                <p class="text-slate-400 text-sm leading-relaxed">
+                    Indore's most professional event solutions company. Delivering next-level results across India.
+                </p>
+                <div class="flex gap-4">
+                    <a href="#" class="w-10 h-10 rounded-full bg-slate-800 flex items-center justify-center hover:bg-accent-magenta hover:text-white transition-colors">
+                        <span class="material-symbols-outlined text-sm">share</span>
+                    </a>
+                    <a href="#" class="w-10 h-10 rounded-full bg-slate-800 flex items-center justify-center hover:bg-accent-magenta hover:text-white transition-colors">
+                        <span class="material-symbols-outlined text-sm">photo_camera</span>
+                    </a>
+                </div>
+            </div>
+            
+            <div>
+                <h4 class="text-white font-bold mb-6 uppercase tracking-wider text-sm">Quick Links</h4>
+                <ul class="space-y-4">
+                    <li><a href="index.html" class="hover:text-accent-magenta transition-colors text-sm flex items-center gap-2"><span class="material-symbols-outlined text-xs">chevron_right</span> Home</a></li>
+                    <li><a href="about.html" class="hover:text-accent-magenta transition-colors text-sm flex items-center gap-2"><span class="material-symbols-outlined text-xs">chevron_right</span> About Us</a></li>
+                    <li><a href="services.html" class="hover:text-accent-magenta transition-colors text-sm flex items-center gap-2"><span class="material-symbols-outlined text-xs">chevron_right</span> Services</a></li>
+                    <li><a href="portfolio.html" class="hover:text-accent-magenta transition-colors text-sm flex items-center gap-2"><span class="material-symbols-outlined text-xs">chevron_right</span> Portfolio</a></li>
+                </ul>
+            </div>
+            
+            <div>
+                <h4 class="text-white font-bold mb-6 uppercase tracking-wider text-sm">Services</h4>
+                <ul class="space-y-4">
+                    <li><a href="services.html" class="hover:text-accent-magenta transition-colors text-sm flex items-center gap-2"><span class="material-symbols-outlined text-xs">chevron_right</span> Corporate Events</a></li>
+                    <li><a href="services.html" class="hover:text-accent-magenta transition-colors text-sm flex items-center gap-2"><span class="material-symbols-outlined text-xs">chevron_right</span> Conferences</a></li>
+                    <li><a href="services.html" class="hover:text-accent-magenta transition-colors text-sm flex items-center gap-2"><span class="material-symbols-outlined text-xs">chevron_right</span> Wedding Planning</a></li>
+                    <li><a href="services.html" class="hover:text-accent-magenta transition-colors text-sm flex items-center gap-2"><span class="material-symbols-outlined text-xs">chevron_right</span> Custom Decor</a></li>
+                </ul>
+            </div>
+            
+            <div>
+                <h4 class="text-white font-bold mb-6 uppercase tracking-wider text-sm">Contact Us</h4>
+                <ul class="space-y-4">
+                    <li class="flex items-start gap-3">
+                        <span class="material-symbols-outlined text-accent-magenta shrink-0">location_on</span>
+                        <span class="text-sm">PU-4 Scheme no. 54, Vijay Nagar, Indore, MP 452010</span>
+                    </li>
+                    <li class="flex items-center gap-3">
+                        <span class="material-symbols-outlined text-accent-magenta shrink-0">call</span>
+                        <a href="tel:+919893433585" class="text-sm hover:text-white transition-colors">+91 98934 33585</a>
+                    </li>
+                    <li class="flex items-center gap-3">
+                        <span class="material-symbols-outlined text-accent-magenta shrink-0">mail</span>
+                        <a href="mailto:info@edgeeventsolutions.com" class="text-sm hover:text-white transition-colors">info@edgeeventsolutions.com</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="pt-8 border-t border-slate-800 text-center flex flex-col md:flex-row justify-between items-center gap-4">
+            <p class="text-sm text-slate-500">&copy; 2026 Edge Event Solutions. All rights reserved.</p>
+            <p class="text-sm text-slate-500 flex items-center gap-1">Crafted by Dynamo Studio</p>
+        </div>
+    </div>
+</footer>
+
+<a class="fixed bottom-8 right-8 z-[100] bg-[#25D366] text-white size-16 rounded-full flex items-center justify-center shadow-2xl shadow-[#25D366]/40 hover:scale-110 transition-transform active:scale-95 group" href="https://wa.me/919893433585" target="_blank" rel="noopener noreferrer">
+    <svg width="32" height="32" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+    <span class="absolute right-full mr-4 bg-white dark:bg-slate-800 text-slate-900 dark:text-white px-4 py-2 rounded-xl text-xs font-bold whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity shadow-lg">Chat with us</span>
+</a>
+
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        // Mobile Menu
+        const mobToggle = document.getElementById('mob-toggle');
+        const mobClose = document.getElementById('mob-close');
+        const mobMenuOverlay = document.getElementById('mob-menu');
+        const mobSidebar = document.getElementById('mob-sidebar');
+
+        function openMenu() {
+            mobMenuOverlay.classList.remove('hidden');
+            setTimeout(() => mobSidebar.classList.remove('translate-x-full'), 10);
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeMenu() {
+            mobSidebar.classList.add('translate-x-full');
+            setTimeout(() => mobMenuOverlay.classList.add('hidden'), 300);
+            document.body.style.overflow = '';
+        }
+
+        mobToggle.addEventListener('click', openMenu);
+        mobClose.addEventListener('click', closeMenu);
+        mobMenuOverlay.addEventListener('click', closeMenu);
+
+        // Scroll Animation
+        const observerOptions = { threshold: 0.1 };
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.animate-on-scroll').forEach(el => observer.observe(el));
+    });
+</script>
+
+</body>
+</html>
